@@ -1,0 +1,3 @@
+# Run the model in-process on Apple Silicon
+-r requirements.txt
+mlx-lm==0.32.2

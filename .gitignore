@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Your own class runs: real names and grades. Keep them out of the repository.
+runs/
