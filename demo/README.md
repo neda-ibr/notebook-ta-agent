@@ -45,6 +45,8 @@ Lena Fischer is on the roster but did not submit, so her row stays empty.
 one JSON per student with every score, deduction and rationale, and the comparison with the
 reference grades. It ran with Qwen3.8-27B (4-bit, MLX) on a MacBook Pro in 67 minutes.
 
+![The agent's total for each student next to the reference grade](results/agent-vs-reference.png)
+
 | Student | Agent | Reference | What the agent found |
 |---|---|---|---|
 | Maya Chen | 9.8 | 10 | no plot of rentals by day of the week (-0.2) |
@@ -74,6 +76,8 @@ From the repository root:
     demo/reference-grades.xlsx Rubric runs/demo/compare.csv \
     --cols F,G,H,I,J,K,L,M --email-col D --grader-col E --feedback-col P
 ```
+
+`demo/plot_results.py` draws the chart above from `results/compare.csv`.
 
 To rebuild the demo itself (dataset, notebooks, rubric):
 

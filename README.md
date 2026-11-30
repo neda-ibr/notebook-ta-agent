@@ -36,6 +36,8 @@ found every planted mistake (a KeyError, metrics computed on the training set, u
 data) and was 0.94 points lower out of 10 on average. See [demo/README.md](demo/README.md) for
 each student and [`demo/results/`](demo/results/) for the full output.
 
+![The agent's total for each demo student next to the reference grade: same order, about one point lower](demo/results/agent-vs-reference.png)
+
 ## How it works
 
 ```
