@@ -25,6 +25,7 @@ Reply with exactly this JSON and nothing else:
   - report: a written report or summary section.
 - "answer_parts": headings from the MODEL ANSWER outline that show the correct solution for this criterion.
 - "student_parts": headings from the STUDENT TEMPLATE outline where students answer it, or ["whole notebook"]. Model answer and student headings may differ in wording and numbering.
+- List every part the grader must see. When a criterion names several tasks (for example "training and evaluation"), include the parts for each task: the grader sees only the parts you list, so evidence left out counts as missing.
 - "cells": short needles (class or function names, question labels such as **Q1) that pick out the right cells when one heading holds several criteria; [] if the whole part applies.
 - "question": set to the question label when several questions share a cell, else null.
 - "guidance": 2-4 sentences telling the grader what a full-credit answer contains, drawn from the model answer and the header notes of the criterion (deductions)."""

@@ -1,0 +1,104 @@
+{
+  "student": {
+    "row": 7,
+    "tag": "ines.duarte",
+    "name": "Ines Duarte"
+  },
+  "files": [
+    "assignment.ipynb",
+    "report.docx"
+  ],
+  "model": "mlx-community/Qwen3.8-27B-4bit",
+  "total": 8.0,
+  "max": 10.0,
+  "gradebook_row": 7,
+  "criteria": {
+    "F Correct cleaning and feature engineering": {
+      "score": 2.0,
+      "deductions": [],
+      "rationale": "The student implements all required cleaning steps: detects and removes duplicates, converts humidity from text to numeric, handles missing temperature, removes negative rentals, and prints the findings plus the final shape. The feature engineering code creates month, year, a weekend flag, and weather dummy columns with saved outputs, matching the answer key. No deductions are warranted.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 136.1,
+      "prompt_tokens": 2663,
+      "completion_tokens": 2156
+    },
+    "G Code runs without errors and outputs are kept": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "All three Part 1 code cells were executed, have saved outputs, and show no errors. The retained outputs include the loaded shape/head, cleaning findings, post-cleaning shape, and engineered/dummy columns.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 23.9,
+      "prompt_tokens": 3300,
+      "completion_tokens": 238
+    },
+    "H Summary statistics and plots": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "The cell has executed outputs for numeric summary statistics and a visible multi-panel plot showing rentals against temperature, weather, and month. It also reports day-of-week/weekend relationships through correlations and group means, satisfying the required summary statistics and informative plots.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 81.9,
+      "prompt_tokens": 2679,
+      "completion_tokens": 1161
+    },
+    "I Interpretation of findings": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "The report answers Q1 substantively by identifying temperature as the dominant positive factor and correctly describing the directions and relative strength of rain, humidity, weekends, wind, and holidays. It also answers Q2 by describing the January-to-July seasonal cycle and noting the surprising zero-rental winter days and 2025 growth. Both required parts are present and well supported.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 43.9,
+      "prompt_tokens": 4634,
+      "completion_tokens": 496
+    },
+    "J Correct training and evaluation": {
+      "score": 1.0,
+      "deductions": [
+        "-1.0: no random forest model trained, so no random forest test metrics or feature importances are reported."
+      ],
+      "rationale": "The test split, baseline, linear regression, and test-set metrics for those two models are correct. However, the required random forest is absent, so the evaluation is incomplete for the criterion.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 96.3,
+      "prompt_tokens": 2700,
+      "completion_tokens": 1504
+    },
+    "K Code runs without errors and outputs are kept": {
+      "score": 0.25,
+      "deductions": [
+        "-0.15: metric table lacks the random forest row",
+        "-0.1: retained output shows linear coefficients rather than random forest feature importances"
+      ],
+      "rationale": "All modelling code cells executed without errors and the 3.1 and 3.3 outputs are retained. Full credit is reduced because the required random forest metrics and feature importances are not present in the visible output.",
+      "thinking": true,
+      "max": 0.5,
+      "seconds": 241.3,
+      "prompt_tokens": 2675,
+      "completion_tokens": 3994
+    },
+    "L Evaluation analysis": {
+      "score": 0.75,
+      "deductions": [
+        "-0.75: The analysis omits the random forest entirely, with no three-model comparison and no random forest feature importances, although it does compare linear regression to the baseline and gives a practical error interpretation."
+      ],
+      "rationale": "The report gives a reasoned linear-versus-baseline comparison, links coefficients to Part 2, and interprets the error in practical planning terms. However, it fails the required random forest comparison and feature-importance analysis, so it cannot earn full credit.",
+      "thinking": true,
+      "max": 1.5,
+      "seconds": 125.1,
+      "prompt_tokens": 4658,
+      "completion_tokens": 1961
+    },
+    "M Report: conclusions and limitations": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "The report gives clear, specific conclusions for the operator: temperature and rain drive demand, and a linear model predicts daily rentals within about 300 bikes for planning. It also names at least two specific limitations, including limited two-year data, a non-temporal random split, and missing factors such as events, prices, and station capacity.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 25.5,
+      "prompt_tokens": 2223,
+      "completion_tokens": 348
+    }
+  }
+}

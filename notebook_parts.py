@@ -44,8 +44,13 @@ def norm_heading(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+POINTS_NOTE = re.compile(r"\(\s*\d+(\.\d+)?\s*(points?|pts?|marks?)?\s*\)", re.I)
+
+
 def heading_key(text: str) -> tuple[tuple, str]:
-    """(digit runs, text without digits): numbers are compared exactly, words loosely."""
+    """(digit runs, text without digits): numbers are compared exactly, words loosely.
+    A points note such as "(1 point)" is not part of the heading's name and is dropped."""
+    text = POINTS_NOTE.sub(" ", text)
     words = re.sub(r"\d+", " ", norm_heading(text))
     return tuple(re.findall(r"\d+", text)), re.sub(r"\s+", " ", words).strip()
 

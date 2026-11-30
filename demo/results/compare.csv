@@ -1,0 +1,45 @@
+email,name,F_agent,F_ta,G_agent,G_ta,H_agent,H_ta,I_agent,I_ta,J_agent,J_ta,K_agent,K_ta,L_agent,L_ta,M_agent,M_ta,total_agent,total_ta,agent_feedback,ta_feedback
+maya.chen@example.edu,Maya Chen,2.0,2.0,1.0,1.0,0.8,1.0,1.0,1.0,2.0,2.0,0.5,0.5,1.5,1.5,1.0,1.0,9.8,10.0,-0.2: no plot directly showing rentals by day of week/weekend; only a text output of weekend means is provided,"Complete and correct throughout; clear, well-argued analysis."
+leo.martins@example.edu,Leo Martins,2.0,2.0,1.0,1.0,1.0,1.0,0.0,0.5,2.0,2.0,0.5,0.5,0.25,0.75,0.2,0.5,6.95,8.25,"-0.5: Q1 only says temperature and weather affect rentals, without identifying the strongest factor or its direction
+-0.5: Q2 only states summer seasonality, without a substantive seasonal description or any surprising/notable effects
+-0.75: no explanation of why linear regression outperforms the random forest or baseline
+-0.5: no practical interpretation of the error magnitude
+-0.25: feature importance is only named, not connected to Part 2 findings
+-0.3: no conclusion about how predictable demand is or how well the models perform
+-0.3: only one limitation is named, and it is vague
+-0.2: conclusions are not specific or actionable for the bike-share operator","Code correct. -0.5 Part 2.2: no directions or numbers. -0.75 Part 3.4: no explanation of why the linear model wins, no link to Part 2, no practical size of errors. -0.5 report: one limitation."
+sofia.novak@example.edu,Sofia Novak,1.0,1.25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.5,0.5,0.5,0.5,0.75,0.8,1.0,6.8,8.0,"-0.5: no detection or removal of duplicated days
+-0.5: no detection or removal of impossible values such as negative rental counts
+-1.0: MAE, RMSE, and R² are computed on the training set rather than the test set.
+-0.5: The analysis uses training metrics and overstates that the model predicts exact daily demand rather than assessing test-set generalization.
+-0.3: It does not explicitly compare the baseline and only mentions temperature, not rain or the other important features.
+-0.2: The practical error magnitude is not contextualized against average daily rentals or operational use.
+-0.2: Conclusions are present but lack a quantitative measure of predictability (e.g., MAE/RMSE/R²), so they are less specific than required.",-0.75 cleaning: duplicated days and negative rental counts not handled. -0.5 metrics computed on the training set. -0.75 analysis: overfitting not recognised; claims exact predictions.
+omar.haddad@example.edu,Omar Haddad,1.5,1.75,1.0,1.0,0.5,1.0,0.5,0.75,0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,4.0,5.0,"-0.5: weather dummy columns are not created in the feature engineering cell
+-0.3: no plot for weather or day of week, so those relationships are not visually clear
+-0.2: only one of the two visible plots directly shows a rental relationship (temperature); the histogram does not address weather/day-of-week
+-0.3: Q2 only gives a generic summer/winter pattern and does not note any surprising or notable effects.
+-0.2: Q1 omits the weekend effect and other quantitative comparisons, making it only partially substantive.
+-1.0: The 3.1 split cell failed with KeyError, so no valid 20% test split was produced.
+-0.5: The model training and evaluation cells were not executed, so no test-set MAE/RMSE/R² or random forest feature importances are reported.
+-0.5: modelling cells did not run successfully and required outputs (split shapes, metric table, feature importances) are missing or replaced by an error
+-1.5: Section 3.4 is left as a placeholder and contains no comparison of the baseline, linear regression, and random forest, no explanation of why the better model wins, no practical error magnitude, and no discussion of random forest feature importances relative to Part 2.
+-1.0: The report cell contains only the placeholder text and provides no conclusions or limitations.","-0.25 weather never encoded. -0.25 Part 2.2: no surprise discussed. Part 3 fails with a KeyError, so no model is trained or evaluated (-1.5, -0.5). No evaluation analysis or report."
+ines.duarte@example.edu,Ines Duarte,2.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.5,0.25,0.5,0.75,1.25,1.0,1.0,8.0,9.25,"-1.0: no random forest model trained, so no random forest test metrics or feature importances are reported.
+-0.15: metric table lacks the random forest row
+-0.1: retained output shows linear coefficients rather than random forest feature importances
+-0.75: The analysis omits the random forest entirely, with no three-model comparison and no random forest feature importances, although it does compare linear regression to the baseline and gives a practical error interpretation.",-0.5 no random forest trained. -0.25 analysis compares only one model with the baseline. Interpretation and conclusions in report.docx are good.
+tom.becker@example.edu,Tom Becker,0.0,0.25,0.5,0.5,0.3,0.5,0.0,0.25,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8,1.5,"-2.0: The notebook only runs df.info() and leaves the feature engineering cell empty; it does not detect/fix duplicates, wrong types, missing values, or impossible values, print the cleaned shape, or create month/year/weekend/weather dummy columns.
+-0.3: Part 1.2 output only shows df.info(), missing the required findings for duplicated days, wrong types, missing values, impossible values, and the shape after cleaning.
+-0.2: Part 1.3 has no retained output showing the engineered month/year/weekend columns or weather dummies.
+-0.3: Only one plot is shown, while the criterion requires at least two informative plots.
+-0.4: The plot is only a histogram of rentals and does not show the required relationships with temperature, weather, or day of week.
+-0.5: Q1 is not answered; no strongest factors or their directions are identified
+-0.5: Q2 is only a one-sentence, vague statement and does not substantively describe the seasonal pattern or surprising effects
+-0.5: no 20% train/test split with random_state=42 is implemented
+-0.5: no baseline, linear regression, or random forest models are trained
+-0.5: MAE, RMSE, and R² are not computed on the test set for the three models
+-0.5: random forest feature importances are not reported
+-0.5: no saved outputs are visible for the modelling cells, so the required split, fitting, metric table, and feature-importance outputs are missing
+-1.5: The evaluation analysis cell contains only the placeholder and provides no model comparison, error interpretation, feature importance discussion, or connection to Part 2.
+-1.0: The report cell contains only the placeholder and no conclusions or limitations.",Data loaded but not cleaned and no features added; one plot; one-line interpretation; Parts 3 and 4 not done.

@@ -1,0 +1,113 @@
+{
+  "student": {
+    "row": 6,
+    "tag": "omar.haddad",
+    "name": "Omar Haddad"
+  },
+  "files": [
+    "omar.haddad_assignment.ipynb"
+  ],
+  "model": "mlx-community/Qwen3.8-27B-4bit",
+  "total": 4.0,
+  "max": 10.0,
+  "gradebook_row": 6,
+  "criteria": {
+    "F Correct cleaning and feature engineering": {
+      "score": 1.5,
+      "deductions": [
+        "-0.5: weather dummy columns are not created in the feature engineering cell"
+      ],
+      "rationale": "The cleaning code correctly detects and fixes duplicates, the humidity type, missing temperatures, and negative rental counts, and prints the cleaned shape. The required month, year, and weekend flags are implemented, but the mandatory weather dummies are missing, so full credit is not earned.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 65.5,
+      "prompt_tokens": 2577,
+      "completion_tokens": 1066
+    },
+    "G Code runs without errors and outputs are kept": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "All three Part 1 code cells were executed in order and have retained outputs, with no error outputs reported. The outputs include the loaded shape/head, cleaning findings, cleaned shape, and engineered columns, satisfying the execution-and-output criterion.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 38.2,
+      "prompt_tokens": 3214,
+      "completion_tokens": 548
+    },
+    "H Summary statistics and plots": {
+      "score": 0.5,
+      "deductions": [
+        "-0.3: no plot for weather or day of week, so those relationships are not visually clear",
+        "-0.2: only one of the two visible plots directly shows a rental relationship (temperature); the histogram does not address weather/day-of-week"
+      ],
+      "rationale": "The notebook shows executed numeric summary statistics and two visible plots, including a temperature-rentals scatter. However, it lacks plots making the weather and day-of-week relationships clear, so it only partially meets the criterion.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 106.2,
+      "prompt_tokens": 3259,
+      "completion_tokens": 1756
+    },
+    "I Interpretation of findings": {
+      "score": 0.5,
+      "deductions": [
+        "-0.3: Q2 only gives a generic summer/winter pattern and does not note any surprising or notable effects.",
+        "-0.2: Q1 omits the weekend effect and other quantitative comparisons, making it only partially substantive."
+      ],
+      "rationale": "The student correctly identifies temperature as the dominant positive factor and gives directions for humidity and rain, so Q1 receives partial credit. However, Q2 is a one-line seasonal description without the required surprising or notable effects, preventing full marks.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 83.4,
+      "prompt_tokens": 4553,
+      "completion_tokens": 1291
+    },
+    "J Correct training and evaluation": {
+      "score": 0.5,
+      "deductions": [
+        "-1.0: The 3.1 split cell failed with KeyError, so no valid 20% test split was produced.",
+        "-0.5: The model training and evaluation cells were not executed, so no test-set MAE/RMSE/R² or random forest feature importances are reported."
+      ],
+      "rationale": "The student's Part 3 code largely matches the required design, but the notebook does not demonstrate a successful split, trained models, or computed test metrics. Because the evaluation cells have no outputs and the split errored, the criterion is only partially met.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 336.1,
+      "prompt_tokens": 2608,
+      "completion_tokens": 5823
+    },
+    "K Code runs without errors and outputs are kept": {
+      "score": 0.0,
+      "deductions": [
+        "-0.5: modelling cells did not run successfully and required outputs (split shapes, metric table, feature importances) are missing or replaced by an error"
+      ],
+      "rationale": "The Part 3 code cells contain a saved KeyError and the later cells show no outputs, so the execution criterion is not met. Full credit requires visible, error-free outputs for the modelling steps.",
+      "thinking": true,
+      "max": 0.5,
+      "seconds": 26.7,
+      "prompt_tokens": 2583,
+      "completion_tokens": 373
+    },
+    "L Evaluation analysis": {
+      "score": 0.0,
+      "deductions": [
+        "-1.5: Section 3.4 is left as a placeholder and contains no comparison of the baseline, linear regression, and random forest, no explanation of why the better model wins, no practical error magnitude, and no discussion of random forest feature importances relative to Part 2."
+      ],
+      "rationale": "The student did not write any evaluation analysis in the required section. Therefore none of the required reasoning about model performance, practical error, or feature importance is present.",
+      "thinking": true,
+      "max": 1.5,
+      "seconds": 49.9,
+      "prompt_tokens": 4577,
+      "completion_tokens": 696
+    },
+    "M Report: conclusions and limitations": {
+      "score": 0.0,
+      "deductions": [
+        "-1.0: The report cell contains only the placeholder text and provides no conclusions or limitations."
+      ],
+      "rationale": "The student did not write any report content, so neither conclusions for the bike-share operator nor limitations are present. Full credit is therefore not possible.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 12.7,
+      "prompt_tokens": 1730,
+      "completion_tokens": 156
+    }
+  }
+}

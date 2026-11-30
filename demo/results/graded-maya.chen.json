@@ -1,0 +1,98 @@
+{
+  "student": {
+    "row": 3,
+    "tag": "maya.chen",
+    "name": "Maya Chen"
+  },
+  "files": [
+    "maya.chen_assignment.ipynb"
+  ],
+  "model": "mlx-community/Qwen3.8-27B-4bit",
+  "total": 9.8,
+  "max": 10.0,
+  "gradebook_row": 3,
+  "criteria": {
+    "F Correct cleaning and feature engineering": {
+      "score": 2.0,
+      "deductions": [],
+      "rationale": "The student detects and removes duplicates, converts humidity to numeric, fills missing temperatures, removes negative rentals, and prints findings plus the cleaned shape. The feature engineering cells correctly create month, year, weekend, and weather dummy columns with executed outputs, satisfying the criterion.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 166.2,
+      "prompt_tokens": 2722,
+      "completion_tokens": 2817
+    },
+    "G Code runs without errors and outputs are kept": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "All three Part 1 code cells were executed, retained outputs, and show no errors. The saved outputs include the loaded shape/head, cleaning findings and post-cleaning shape, and the engineered/dummy columns.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 24.2,
+      "prompt_tokens": 3359,
+      "completion_tokens": 292
+    },
+    "H Summary statistics and plots": {
+      "score": 0.8,
+      "deductions": [
+        "-0.2: no plot directly showing rentals by day of week/weekend; only a text output of weekend means is provided"
+      ],
+      "rationale": "The cell has executed summary statistics and a visible three-panel figure with informative plots for temperature and weather, plus a monthly trend. However, the criterion asks for plots that make the day-of-week relationship clear, and the student only reports weekend means in text rather than plotting it.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 118.0,
+      "prompt_tokens": 2631,
+      "completion_tokens": 1986
+    },
+    "I Interpretation of findings": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "The student substantively answers Q1 by identifying temperature as the dominant positive driver, with weather, humidity, and weekends also discussed with correct directions. Q2 clearly describes the yearly seasonal cycle and notes surprising patterns, including zero-rental winter days and growth in the second year. This meets the full-credit requirement for both questions.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 41.1,
+      "prompt_tokens": 4778,
+      "completion_tokens": 535
+    },
+    "J Correct training and evaluation": {
+      "score": 2.0,
+      "deductions": [],
+      "rationale": "The notebook uses the required 20% random_state=42 train/test split and trains the required baseline, linear regression, and random forest. All three models are evaluated with MAE, RMSE, and R² on the test set, and the random forest feature importances are reported.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 34.1,
+      "prompt_tokens": 2785,
+      "completion_tokens": 497
+    },
+    "K Code runs without errors and outputs are kept": {
+      "score": 0.5,
+      "deductions": [],
+      "rationale": "All three modelling code cells executed without errors, and the required visible outputs are retained: train/test shapes in 3.1 and the metric table plus feature importances in 3.3. The model-fitting cell has no natural output, but it executed and its models are used in the evaluation, so no output is missing.",
+      "thinking": true,
+      "max": 0.5,
+      "seconds": 108.6,
+      "prompt_tokens": 2760,
+      "completion_tokens": 1821
+    },
+    "L Evaluation analysis": {
+      "score": 1.5,
+      "deductions": [],
+      "rationale": "The student clearly compares the baseline, linear regression, and random forest using test metrics and explains why linear regression wins due to the near-linear temperature effect and the forest's stepwise approximation with limited data. They also identify temperature and rain as the dominant random forest features, connect humidity's low importance to its proxy role in Part 2, and put the error in practical terms as about 300 bikes or 12% of a typical day.",
+      "thinking": true,
+      "max": 1.5,
+      "seconds": 47.4,
+      "prompt_tokens": 4802,
+      "completion_tokens": 535
+    },
+    "M Report: conclusions and limitations": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "The report gives clear, operator-relevant conclusions about the main demand drivers and the model's practical predictive accuracy. It also provides at least two specific limitations, including data coverage, missing-value handling, and the random test split.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 19.1,
+      "prompt_tokens": 1863,
+      "completion_tokens": 263
+    }
+  }
+}

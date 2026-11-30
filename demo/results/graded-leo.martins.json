@@ -1,0 +1,107 @@
+{
+  "student": {
+    "row": 4,
+    "tag": "leo.martins",
+    "name": "Leo Martins"
+  },
+  "files": [
+    "leo.martins_assignment.ipynb"
+  ],
+  "model": "mlx-community/Qwen3.8-27B-4bit",
+  "total": 6.95,
+  "max": 10.0,
+  "gradebook_row": 4,
+  "criteria": {
+    "F Correct cleaning and feature engineering": {
+      "score": 2.0,
+      "deductions": [],
+      "rationale": "The cleaning cell detects and fixes duplicated rows, the wrong humidity type, missing temperature values, and impossible negative rental counts, while printing the findings and final shape. The feature engineering cell creates month, year, a weekend flag, and weather dummy columns with visible execution outputs, meeting the criterion fully.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 35.0,
+      "prompt_tokens": 2663,
+      "completion_tokens": 500
+    },
+    "G Code runs without errors and outputs are kept": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "All Part 1 code cells were executed in order with no errors, and their outputs are retained. The saved outputs include the shape/head, cleaning findings, post-cleaning shape, and engineered/dummy columns.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 17.4,
+      "prompt_tokens": 3300,
+      "completion_tokens": 163
+    },
+    "H Summary statistics and plots": {
+      "score": 1.0,
+      "deductions": [],
+      "rationale": "The notebook shows executed numeric summary statistics and visible plot outputs for rentals versus temperature, by month, and by weather. It also reports weekend means and correlations, making the day-of-week relationship clear, so it meets the criterion.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 56.4,
+      "prompt_tokens": 2679,
+      "completion_tokens": 887
+    },
+    "I Interpretation of findings": {
+      "score": 0.0,
+      "deductions": [
+        "-0.5: Q1 only says temperature and weather affect rentals, without identifying the strongest factor or its direction",
+        "-0.5: Q2 only states summer seasonality, without a substantive seasonal description or any surprising/notable effects"
+      ],
+      "rationale": "The interpretation is too generic to meet the criterion. It does not substantively answer either question with the required direction, strength, seasonal detail, or notable effects.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 67.6,
+      "prompt_tokens": 4272,
+      "completion_tokens": 995
+    },
+    "J Correct training and evaluation": {
+      "score": 2.0,
+      "deductions": [],
+      "rationale": "The student uses the required 20% test split with random_state=42 and trains the required baseline, linear regression, and random forest on the training data. MAE, RMSE, and R² are computed on the test set for all three models, and the random forest feature importances are reported.",
+      "thinking": true,
+      "max": 2.0,
+      "seconds": 29.5,
+      "prompt_tokens": 2785,
+      "completion_tokens": 381
+    },
+    "K Code runs without errors and outputs are kept": {
+      "score": 0.5,
+      "deductions": [],
+      "rationale": "All modelling code cells executed with no errors, and the required visible outputs are retained: train/test shapes and the metric table plus feature importances. The model-fitting cell has no output by design, which is acceptable since the assignment does not require a print or display there.",
+      "thinking": true,
+      "max": 0.5,
+      "seconds": 79.4,
+      "prompt_tokens": 2760,
+      "completion_tokens": 1269
+    },
+    "L Evaluation analysis": {
+      "score": 0.25,
+      "deductions": [
+        "-0.75: no explanation of why linear regression outperforms the random forest or baseline",
+        "-0.5: no practical interpretation of the error magnitude",
+        "-0.25: feature importance is only named, not connected to Part 2 findings"
+      ],
+      "rationale": "The student correctly identifies linear regression as the best model and temperature as the most important feature, but the analysis is a brief metric comparison rather than a reasoned explanation. It does not explain why the model wins, discuss practical error size, or connect the importances to the earlier exploratory findings.",
+      "thinking": true,
+      "max": 1.5,
+      "seconds": 86.7,
+      "prompt_tokens": 4296,
+      "completion_tokens": 1328
+    },
+    "M Report: conclusions and limitations": {
+      "score": 0.2,
+      "deductions": [
+        "-0.3: no conclusion about how predictable demand is or how well the models perform",
+        "-0.3: only one limitation is named, and it is vague",
+        "-0.2: conclusions are not specific or actionable for the bike-share operator"
+      ],
+      "rationale": "The report mentions a weak conclusion that warm and dry weather increases demand, but it does not address predictability or model performance. It also provides only one vague limitation rather than at least two specific ones, so full credit is not met.",
+      "thinking": true,
+      "max": 1.0,
+      "seconds": 25.5,
+      "prompt_tokens": 1744,
+      "completion_tokens": 378
+    }
+  }
+}

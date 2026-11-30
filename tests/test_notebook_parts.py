@@ -73,3 +73,11 @@ def test_match_count_reports_repeated_headings():
     assert match_count(parts, "Analysis") == 2
     assert match_count(parts, "Part 1") == 1
     assert match_count(parts, "Results") == 0
+
+
+def test_points_note_is_not_part_of_the_heading():
+    parts = split_by_headings(nb(("md", "# Part 3: Modelling (4 points)"), ("code", "a"),
+                                 ("md", "# Part 4: Report (1 point)"), ("code", "b")))
+    assert [c.source for c in find_part(parts, "Part 4: Report")] == ["# Part 4: Report (1 point)", "b"]
+    assert find_part(parts, "Part 4: Report (1 pt)") is not None
+    assert find_part(parts, "Part 3: Report") is None

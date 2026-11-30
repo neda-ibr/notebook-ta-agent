@@ -1,0 +1,254 @@
+{
+  "name": "rubric",
+  "gradebook": {
+    "sheet": "Rubric",
+    "first_row": 3,
+    "first_name_col": "A",
+    "last_name_col": "B",
+    "id_col": "C",
+    "email_col": "D",
+    "grader_col": "E",
+    "feedback_col": "P",
+    "total_col": "N",
+    "total_formula": "=SUM(F{r},G{r},H{r},I{r},J{r},K{r},L{r},M{r},O{r})",
+    "layout": {
+      "roster": {
+        "first_name": "A",
+        "last_name": "B",
+        "id": "C",
+        "email": "D"
+      },
+      "grader_col": "E",
+      "total_col": "N",
+      "feedback_col": "P",
+      "penalty_cols": [
+        "O"
+      ],
+      "leave_alone": [],
+      "groups": [
+        {
+          "title": "Data Preparation",
+          "points": 3.0,
+          "cols": [
+            "F",
+            "G"
+          ]
+        },
+        {
+          "title": "Exploratory Analysis",
+          "points": 2.0,
+          "cols": [
+            "H",
+            "I"
+          ]
+        },
+        {
+          "title": "Modelling",
+          "points": 4.0,
+          "cols": [
+            "J",
+            "K",
+            "L"
+          ]
+        },
+        {
+          "title": "Report: conclusions and limitations",
+          "points": 1.0,
+          "cols": [
+            "M"
+          ]
+        }
+      ],
+      "criteria": [
+        {
+          "col": "F",
+          "title": "Correct cleaning and feature engineering",
+          "points": 2.0,
+          "notes": ""
+        },
+        {
+          "col": "G",
+          "title": "Code runs without errors and outputs are kept",
+          "points": 1.0,
+          "notes": ""
+        },
+        {
+          "col": "H",
+          "title": "Summary statistics and plots",
+          "points": 1.0,
+          "notes": ""
+        },
+        {
+          "col": "I",
+          "title": "Interpretation of findings",
+          "points": 1.0,
+          "notes": ""
+        },
+        {
+          "col": "J",
+          "title": "Correct training and evaluation",
+          "points": 2.0,
+          "notes": "-0.5: metrics computed on the training set"
+        },
+        {
+          "col": "K",
+          "title": "Code runs without errors and outputs are kept",
+          "points": 0.5,
+          "notes": ""
+        },
+        {
+          "col": "L",
+          "title": "Evaluation analysis",
+          "points": 1.5,
+          "notes": ""
+        },
+        {
+          "col": "M",
+          "title": "Report: conclusions and limitations",
+          "points": 1.0,
+          "notes": ""
+        }
+      ],
+      "first_row": 3
+    },
+    "last_row": 9
+  },
+  "criteria": [
+    {
+      "col": "F",
+      "title": "Correct cleaning and feature engineering",
+      "points": 2.0,
+      "kind": "code",
+      "answer_parts": [
+        "1.2 Clean the data",
+        "1.3 Feature engineering"
+      ],
+      "student_parts": [
+        "1.2 Clean the data",
+        "1.3 Feature engineering"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "Look for code that detects and fixes duplicated days, wrong types, missing values, and impossible values, and prints what was found plus the cleaned shape. It must also create at least the month, year, and a weekend flag, and dummy columns for weather. Full credit requires the cleaning and engineered columns to be actually implemented and used consistently, not merely described."
+    },
+    {
+      "col": "G",
+      "title": "Code runs without errors and outputs are kept",
+      "points": 1.0,
+      "kind": "runs",
+      "answer_parts": [
+        "1.1 Load the data",
+        "1.2 Clean the data",
+        "1.3 Feature engineering"
+      ],
+      "student_parts": [
+        "1.1 Load the data",
+        "1.2 Clean the data",
+        "1.3 Feature engineering"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "Check that the Part 1 code cells executed without errors and that outputs are retained. Expected outputs include the loaded shape/head, the duplicated/type/missing/impossible findings, the shape after cleaning, and the engineered columns or dummies. Do not reward unexecuted code or cells whose outputs were cleared."
+    },
+    {
+      "col": "H",
+      "title": "Summary statistics and plots",
+      "points": 1.0,
+      "kind": "runs",
+      "answer_parts": [
+        "2.1 Summary statistics and plots"
+      ],
+      "student_parts": [
+        "2.1 Summary statistics and plots"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "Look for executed output of summary statistics for the numeric columns and at least two informative plots. The plots should make the relationship between rentals and temperature, weather, and day of week clear. Full credit requires visible outputs, not just plotting code, and the plots should be relevant to the rental demand question."
+    },
+    {
+      "col": "I",
+      "title": "Interpretation of findings",
+      "points": 1.0,
+      "kind": "analysis",
+      "answer_parts": [
+        "2.2 Interpretation"
+      ],
+      "student_parts": [
+        "2.2 Interpretation"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "The written interpretation should identify the strongest factors for daily rentals and their direction, with temperature expected as the dominant positive relationship. It should also describe the seasonal pattern and note any surprising or notable effects such as weather or weekends. Full credit requires both Q1 and Q2 to be answered substantively, not just restated."
+    },
+    {
+      "col": "J",
+      "title": "Correct training and evaluation",
+      "points": 2.0,
+      "kind": "code",
+      "answer_parts": [
+        "3.1 Train/test split",
+        "3.2 Train the models",
+        "3.3 Evaluate"
+      ],
+      "student_parts": [
+        "3.1 Train/test split",
+        "3.2 Train the models",
+        "3.3 Evaluate"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "The code must hold out 20 percent of the days as a test set with random_state=42 and train a baseline predicting the training mean, a linear regression, and a random forest. It must compute MAE, RMSE, and R² on the test set for all three models and report the random forest feature importances. Deduct if metrics are computed on the training set or if the test split is missing or incorrect."
+    },
+    {
+      "col": "K",
+      "title": "Code runs without errors and outputs are kept",
+      "points": 0.5,
+      "kind": "runs",
+      "answer_parts": [
+        "3.1 Train/test split",
+        "3.2 Train the models",
+        "3.3 Evaluate"
+      ],
+      "student_parts": [
+        "3.1 Train/test split",
+        "3.2 Train the models",
+        "3.3 Evaluate"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "Check that the modelling code cells executed without errors and that outputs are retained. Expected outputs include train/test shapes or a split confirmation, model fitting, the metric table for all three models, and feature importances. Full credit requires visible outputs from the executed cells; errors or cleared outputs count as missing."
+    },
+    {
+      "col": "L",
+      "title": "Evaluation analysis",
+      "points": 1.5,
+      "kind": "analysis",
+      "answer_parts": [
+        "3.4 Evaluation analysis"
+      ],
+      "student_parts": [
+        "3.4 Evaluation analysis"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "The analysis should compare the three models and explain why the better model wins, including practical error magnitude. It should identify the most important random forest features and connect them to the Part 2 findings. Full credit requires a reasoned comparison, not just a list of metric values."
+    },
+    {
+      "col": "M",
+      "title": "Report: conclusions and limitations",
+      "points": 1.0,
+      "kind": "report",
+      "answer_parts": [
+        "Part 4: Report"
+      ],
+      "student_parts": [
+        "Part 4: Report"
+      ],
+      "cells": [],
+      "question": null,
+      "guidance": "The report should give clear conclusions for the bike-share operator about what drives demand and how predictable it is. It must name at least two limitations of the analysis, such as data coverage, missing factors, or model assumptions. Full credit requires both conclusions and limitations to be present and specific."
+    }
+  ],
+  "handout_text": "[markdown]\n# Bike Rental Demand\n\nA city bike-share scheme wants to know what drives daily demand and how well it can be predicted.\n`data/bike_rentals.csv` holds two years of daily records: date, season, temperature (°C),\nhumidity, wind speed (km/h), weather (clear / cloudy / rain), whether the day was a public holiday,\nand the number of rentals.\n\n**Submit** this notebook with every cell run and its outputs kept. Write your answers in the\nmarkdown cells marked _Your answer here_. The report (Part 4) may be written in the notebook or\nhanded in as a separate `report.docx`.\n\nTotal: 10 points.\n\n[markdown]\n## Part 1: Data Preparation (3 points)\n\n[markdown]\n### 1.1 Load the data\nLoad the CSV with pandas and show its shape and first rows.\n\n[code]\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/bike_rentals.csv\", parse_dates=[\"date\"])\nprint(df.shape)\ndf.head()\n\n[markdown]\n### 1.2 Clean the data\nThe export is not clean. Find and fix: duplicated days, values stored with the wrong type,\nmissing values and impossible values. Print what you found and the shape after cleaning.\n\n[markdown]\n### 1.3 Feature engineering\nAdd at least: the month, the year and a weekend flag. Weather is categorical: add dummy columns\nfor it here, for the models in Part 3.\n\n[code]\ndf[\"month\"] = df[\"date\"].dt.month\ndf[\"year\"] = df[\"date\"].dt.year\ndf[\"is_weekend\"] = (df[\"date\"].dt.day_of_week >= 5).astype(int)\ndf = df.join(pd.get_dummies(df[\"weather\"], prefix=\"weather\", drop_first=True).astype(int))\ndf[[\"date\", \"month\", \"year\", \"is_weekend\", \"weather\", \"weather_cloudy\", \"weather_rain\"]].head()\n\n[markdown]\n## Part 2: Exploratory Analysis (2 points)\n\n[markdown]\n### 2.1 Summary statistics and plots\nShow summary statistics of the numeric columns, at least two informative plots, and how\nrentals relate to temperature, weather and the day of the week.\n\n[markdown]\n### 2.2 Interpretation\n**Q1.** Which factors are most strongly related to daily rentals, and in which direction?\n\n**Q2.** Describe the seasonal pattern. Is there anything surprising?\n\n[markdown]\n## Part 3: Modelling (4 points)\n\n[markdown]\n### 3.1 Train/test split\nHold out 20% of the days as a test set (`random_state=42`).\n\n[code]\nfrom sklearn.model_selection import train_test_split\n\nfeatures = [\"temperature_c\", \"humidity\", \"wind_kmh\", \"is_holiday\", \"is_weekend\", \"month\", \"year\",\n            \"weather_cloudy\", \"weather_rain\"]\nX = df[features]\ny = df[\"rentals\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nprint(X_train.shape, X_test.shape)\n\n[markdown]\n### 3.2 Train the models\nTrain a baseline that always predicts the training mean, a linear regression and a random forest.\n\n[code]\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.ensemble import RandomForestRegressor\n\nbaseline = np.full(len(y_test), y_train.mean())\nlin = LinearRegression().fit(X_train, y_train)\nrf = RandomForestRegressor(n_estimators=300, random_state=42).fit(X_train, y_train)\n\n[markdown]\n### 3.3 Evaluate\nReport MAE, RMSE and R² **on the test set** for all three, and the random forest's feature importances.\n\n[markdown]\n### 3.4 Evaluation analysis\nCompare the models. Why does the better one win? Which features matter most, and does that agree\nwith Part 2? How large are the errors in practical terms?\n\n[markdown]\n## Part 4: Report (1 point)\nSummarise your conclusions for the bike-share operator and name at least two limitations of\nyour analysis.",
+  "model_answer": "demo/model-answer.ipynb"
+}

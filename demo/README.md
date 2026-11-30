@@ -13,6 +13,7 @@ and error in them is genuine.
 | [`reference-grades.xlsx`](reference-grades.xlsx) | the grades each submission was written to earn |
 | [`data/bike_rentals.csv`](data/bike_rentals.csv) | two years of simulated daily rentals, with deliberate mess |
 | [`submissions/`](submissions/) | six student submissions |
+| [`results/`](results/) | the agent's grades from a real run, and their comparison with the reference |
 
 ## The assignment
 
@@ -37,6 +38,27 @@ and error in them is genuine.
 | Tom Becker | Loads and describes the data, one plot, one sentence; Parts 3 and 4 not done | 1.5 / 10 |
 
 Lena Fischer is on the roster but did not submit, so her row stays empty.
+
+## The agent's grades
+
+[`results/`](results/) holds a real run: the filled rubric, the grading plan the agent made,
+one JSON per student with every score, deduction and rationale, and the comparison with the
+reference grades. It ran with Qwen3.8-27B (4-bit, MLX) on a MacBook Pro in 67 minutes.
+
+| Student | Agent | Reference | What the agent found |
+|---|---|---|---|
+| Maya Chen | 9.8 | 10 | no plot of rentals by day of the week (-0.2) |
+| Ines Duarte | 8.0 | 9.25 | no random forest, deducted under training, running and analysis |
+| Leo Martins | 6.95 | 8.25 | no direction of effects, no reason the linear model wins, one limitation |
+| Sofia Novak | 6.8 | 8 | duplicates and negative counts kept; **metrics on the training set**; "exact" claim |
+| Omar Haddad | 4.0 | 5 | weather never encoded; **KeyError** in 3.1, so nothing in Part 3 ran |
+| Tom Becker | 0.8 | 1.5 | data not cleaned, one plot, Parts 3 and 4 not done |
+
+The agent ranked the six students in the same order as the reference grades (correlation
+0.99) and found every planted mistake. It was 0.94 points lower on average: it gives less
+partial credit for thin written answers, and it can deduct for one omission under several
+criteria (Ines's missing random forest) or deduct more than the rubric says (-1 instead of
+-0.5 for Sofia's training-set metrics). Review its feedback before releasing grades.
 
 ## Run it
 

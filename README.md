@@ -30,8 +30,11 @@ uv pip install -p .venv/bin/python -r requirements-mac.txt    # on Apple Silicon
     --out runs/demo/graded.xlsx
 ```
 
-The first run downloads the model (about 15 GB). See [demo/README.md](demo/README.md) for
-what each student did and how the agent's grades compare with the reference grades.
+The first run downloads the model (about 15 GB). On a MacBook Pro the six students take about
+an hour. The agent ranked them in the same order as the reference grades (correlation 0.99),
+found every planted mistake (a KeyError, metrics computed on the training set, uncleaned
+data) and was 0.94 points lower out of 10 on average. See [demo/README.md](demo/README.md) for
+each student and [`demo/results/`](demo/results/) for the full output.
 
 ## How it works
 
@@ -146,6 +149,8 @@ uv pip install -p .venv/bin/python -r requirements-dev.txt
 - Sections are found by headings. A student who renames them is graded on the whole notebook.
 - It tends to be stricter than human TAs and rarely gives full marks. Review its
   feedback, especially borderline analysis answers.
+- Criteria are graded separately, so one omission can be deducted under several of them,
+  and a deduction written in the rubric is not always applied at exactly that size.
 
 ## License
 

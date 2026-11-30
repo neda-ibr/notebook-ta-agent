@@ -21,8 +21,8 @@ The export is not clean. Find and fix: duplicated days, values stored with the w
 missing values and impossible values. Print what you found and the shape after cleaning."""),
     ("slot", "1.2"),
     ("md", """### 1.3 Feature engineering
-Add at least: the month, the year and a weekend flag. Weather is categorical: encode it for the
-models in Part 3."""),
+Add at least: the month, the year and a weekend flag. Weather is categorical: add dummy columns
+for it here, for the models in Part 3."""),
     ("slot", "1.3"),
     ("md", "## Part 2: Exploratory Analysis (2 points)"),
     ("md", """### 2.1 Summary statistics and plots
@@ -80,6 +80,13 @@ print("shape after cleaning:", df.shape)"""
 FEATURES = """df["month"] = df["date"].dt.month
 df["year"] = df["date"].dt.year
 df["is_weekend"] = (df["date"].dt.day_of_week >= 5).astype(int)
+df = df.join(pd.get_dummies(df["weather"], prefix="weather", drop_first=True).astype(int))
+df[["date", "month", "year", "is_weekend", "weather", "weather_cloudy", "weather_rain"]].head()"""
+
+# Omar adds the date features but never encodes weather, so his Part 3 fails.
+OMAR_FEATURES = """df["month"] = df["date"].dt.month
+df["year"] = df["date"].dt.year
+df["is_weekend"] = (df["date"].dt.day_of_week >= 5).astype(int)
 df[["date", "month", "year", "is_weekend"]].head()"""
 
 EDA = """num = ["temperature_c", "humidity", "wind_kmh", "rentals"]
@@ -98,8 +105,9 @@ print(df.groupby("is_weekend")["rentals"].mean().round(0))"""
 
 SPLIT = """from sklearn.model_selection import train_test_split
 
-features = ["temperature_c", "humidity", "wind_kmh", "is_holiday", "is_weekend", "month", "year", "weather"]
-X = pd.get_dummies(df[features], columns=["weather"], drop_first=True)
+features = ["temperature_c", "humidity", "wind_kmh", "is_holiday", "is_weekend", "month", "year",
+            "weather_cloudy", "weather_rain"]
+X = df[features]
 y = df["rentals"]
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 print(X_train.shape, X_test.shape)"""
@@ -217,7 +225,7 @@ about 4,300 in July. What surprised me: some winter days have zero rentals, and 
 busier than the first at the same time of year, so usage is growing."""
 
 MAYA_34 = """The baseline is useless (R² about 0), so both models learn something real. The linear regression wins
-(MAE 304, RMSE 388, R² 0.93) over the random forest (MAE 360, RMSE 469, R² 0.89). I expected the forest to
+(MAE 296, RMSE 375, R² 0.93) over the random forest (MAE 347, RMSE 447, R² 0.90). I expected the forest to
 win, but the data explain why it does not: rentals rise almost linearly with temperature and rain lowers them by
 a roughly constant amount, so a linear model is the right shape. The forest approximates that line with steps,
 and 580 training days is not much for it.
@@ -362,7 +370,7 @@ STUDENTS = {
         "3.1": [("code", SPLIT)], "3.2": [("code", TRAIN)], "3.3": [("code", SOFIA_EVALUATE)],
         "3.4": [("md", SOFIA_34)], "4": [("md", SOFIA_4)]}},
     "omar.haddad": {"slots": {
-        "1.1": [("code", LOAD)], "1.2": [("code", CLEAN)], "1.3": [("code", FEATURES)],
+        "1.1": [("code", LOAD)], "1.2": [("code", CLEAN)], "1.3": [("code", OMAR_FEATURES)],
         "2.1": [("code", OMAR_EDA)], "2.2": [("md", OMAR_22)],
         "3.1": [("code", OMAR_SPLIT)], "3.2": [("code", TRAIN)], "3.3": [("code", EVALUATE)]}},
     "ines.duarte": {"slots": {
