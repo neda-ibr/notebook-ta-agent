@@ -64,6 +64,65 @@ Results go into a **copy** of the rubric, in each student's row. Submissions are
 rubric rows by login, student ID or name; any that match no row are added at the bottom and
 listed in `OUT.unmatched.txt`.
 
+## Design choices
+
+**A fixed pipeline, not an open-ended agent.** Grading always takes the same steps, so the
+code runs them in a fixed order and the model is used only where judgment is needed: reading
+the rubric, deciding where the evidence is, and grading. Fixed steps cost less, always
+finish, and can be tested with ordinary unit tests. Letting the model choose its own next
+step would add cost and new ways to fail, and grading doesn't need it.
+
+**Code checks every model answer before it is used.** The layout must name real columns, with
+points that appear in the header text and add up within each group. The plan must cover every
+criterion once and name headings that exist in exactly one place. Scores are clamped to each
+criterion's points. A mistake is caught at the step where it happens instead of carrying
+into every later step.
+
+**A retry carries the reason it failed.** When the layout or the plan fails its checks, the
+model is asked again with the exact list of problems ("column X is not a heading in the model
+answer"). Sending the same prompt again gives the model nothing new to work with.
+
+**Plan once, grade many times.** The plan is made once, with the model's reasoning on, and
+saved as readable JSON. A person can check and correct it before a hundred notebooks are
+graded, and can regrade a single criterion after changing its guidance.
+
+**Facts come from code, judgment from the model.** Whether cells ran, in what order, and
+which raised errors is computed by code and given to the model as reliable facts. A plan can
+also mark a criterion to be scored by code alone, such as "all cells ran without errors".
+
+**Each criterion sees only what it needs.** A prompt holds one criterion, the part of the
+notebook it concerns and the matching part of the model answer. Smaller prompts cost less and
+keep the model's attention on the evidence. When a notebook is too long, outputs are trimmed
+first and a marker says how much was cut, with an instruction not to deduct for what the model
+cannot see. If a student renamed the headings, the whole notebook is shown instead.
+
+**Every request starts the same way.** The instructions and the assignment text come first and
+are identical in every call, so a server with prefix caching processes them once.
+
+**Fixed limits on retries.** A criterion gets at most three attempts: the first with reasoning,
+the others without, in case reasoning used up the reply's length. The code decides when to stop,
+never the model. A criterion that still has no usable answer is marked `NEEDS HUMAN REVIEW`
+instead of getting a guessed score.
+
+**Server problems are handled apart from bad answers.** A busy or briefly unreachable server is
+retried with growing, randomised waits, without using up a criterion's attempts. A request the
+server refuses is not retried. A server that stays down stops the run.
+
+**Work is saved after every student.** A stopped run continues where it left off, and grades
+again only the criteria that got no usable answer.
+
+**Nothing it does is irreversible.** It writes to a copy of the rubric and never into penalty
+columns. Text in student notebooks is treated as data, never as instructions to the model.
+
+**Measured against human grades.** `tools/compare_grades.py` compares the agent with a human
+grader per criterion. The demo students were each written to earn a known grade and to contain
+specific mistakes, so it is clear what the agent should find.
+
+What it deliberately does not do: it does not let the model plan its own steps or split the
+work across several agents, it does not use search over embeddings (the notebook's headings
+already locate the evidence), and it does not re-run student code, which would need a
+locked-down sandbox.
+
 ## Grading your own class
 
 Put all submissions in one folder: one notebook per student, or one folder per student with
