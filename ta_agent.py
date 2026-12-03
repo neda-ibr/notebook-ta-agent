@@ -29,7 +29,7 @@ from xml.etree import ElementTree
 import nbformat
 import openpyxl
 
-from llm import DryRunLLM, LocalLLM, ServerLLM, last_json_object
+from llm import DryRunLLM, LocalLLM, RequestRejected, ServerLLM, ServerUnavailable, last_json_object
 from notebook_parts import derive_handout, find_part, parts_text, split_by_headings
 from planning import WHOLE, make_plan
 from roster import group_submissions, read_roster
@@ -255,11 +255,14 @@ def grade_criterion(llm, crit, cells, cfg, key, style, system, tag):
                 verdict = parse_verdict(reply, crit["points"])
                 verdict["thinking"] = think
                 break
+            except RequestRejected as e:  # e.g. prompt too long: the same request would fail again
+                print(f"  {tag} {crit['col']}: the model server refused the request ({e})")
+                verdict = dict(score=None, deductions=[f"NEEDS HUMAN REVIEW: the model server refused the request ({e})"],
+                               rationale="")
+                break
             except (ValueError, json.JSONDecodeError, KeyError) as e:
                 print(f"  {tag} {crit['col']}: retry after unparsable reply ({e})")
-            except OSError as e:  # server unreachable or dropped the request
-                print(f"  {tag} {crit['col']}: retry after server error ({e})")
-                time.sleep(10)
+            # ServerUnavailable is not caught: the server backend already retried, so the run stops
         else:
             verdict = dict(score=None, deductions=["NEEDS HUMAN REVIEW: no usable model reply"], rationale="")
     verdict.update(max=crit["points"], seconds=round(time.time() - t0, 1), **usage)
@@ -314,12 +317,25 @@ def answer_keys(criteria, model_answer, budget):
     return keys
 
 
-def already_graded(ws, gb, row, grader, report_path):
-    """Graded by this agent: its label in the grader column, or its per-student JSON when there is no such
-    column or the student is not on the roster."""
-    if gb.get("grader_col") and row:
-        return ws[f"{gb['grader_col']}{row}"].value == grader
-    return report_path.exists()
+def earlier_verdicts(report_path):
+    """Verdicts from this student's earlier per-student JSON, by column; {} if there is none."""
+    if not report_path.exists():
+        return {}
+    return {key.split(" ", 1)[0]: v for key, v in json.loads(report_path.read_text())["criteria"].items()}
+
+
+def columns_to_grade(ws, gb, row, grader, report_path, wanted, resuming):
+    """The criterion columns still to grade for one student when a run resumes. Columns whose earlier verdict has
+    a score are done; a missing score (no usable model reply) is graded again. Without a per-student JSON, the
+    agent's label in the grader column means the student is done."""
+    if not resuming:
+        return wanted
+    earlier = earlier_verdicts(report_path)
+    if earlier:
+        return [col for col in wanted if (earlier.get(col) or {}).get("score") is None]
+    if gb.get("grader_col") and row and ws[f"{gb['grader_col']}{row}"].value == grader:
+        return []
+    return wanted
 
 
 def grade(args, llm=None):
@@ -395,25 +411,36 @@ def grade(args, llm=None):
 
     # queue every (student, criterion) job up front; the pool works through them in order
     jobs = []
+    resuming = wb is not rubric and not args.regrade
     for n, (ident, files) in enumerate(subs, 1):
         row, tag = ident["row"], ident["tag"]
-        if already_graded(ws, gb, row, grader, out.with_name(f"{out.stem}-{tag}.json")) and not args.regrade:
+        todo = columns_to_grade(ws, gb, row, grader, out.with_name(f"{out.stem}-{tag}.json"), wanted, resuming)
+        if not todo:
             print(f"[{n}/{len(subs)}] {tag}: already graded{f' in row {row}' if row else ''}, skipping")
             continue
+        if len(todo) < len(wanted):
+            print(f"[{n}/{len(subs)}] {tag}: grading again {', '.join(todo)} (no usable reply last time)")
         cells = load_cells(files)
-        futures = {c["col"]: pool.submit(grade_criterion, llm, c, cells, cfg, key, style, system, tag) for c in criteria}
+        futures = {c["col"]: pool.submit(grade_criterion, llm, c, cells, cfg, key, style, system, tag)
+                   for c in criteria if c["col"] in todo}
         jobs.append((n, ident, files, row, tag, futures))
 
     t_class = time.time()
     tokens = dict(prompt_tokens=0, completion_tokens=0)
     unmatched = []
     for n, ident, files, row, tag, futures in jobs:
-        results = {col: f.result() for col, f in futures.items()}
+        try:
+            results = {col: f.result() for col, f in futures.items()}
+        except ServerUnavailable as e:  # every student saved so far stays saved; this one and later ones do not
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise SystemExit(f"\nThe model server stopped answering ({e}). {n - 1} of {len(subs)} submission(s) are "
+                             f"saved in {out}; run the same command again to continue from {tag}. "
+                             "(Exiting once the requests still open give up.)")
         report_path = out.with_name(f"{out.stem}-{tag}.json")
-        if args.criteria and report_path.exists():  # partial regrade: keep the other columns' verdicts
-            earlier = json.loads(report_path.read_text())["criteria"]
-            results = {c["col"]: results.get(c["col"]) or earlier[f"{c['col']} {c['title']}"]
-                       for c in cfg["criteria"] if c["col"] in results or f"{c['col']} {c['title']}" in earlier}
+        earlier = earlier_verdicts(report_path)  # partial regrade or resume: keep the other columns' verdicts
+        if earlier:
+            results = {c["col"]: results.get(c["col"]) or earlier[c["col"]]
+                       for c in cfg["criteria"] if c["col"] in results or c["col"] in earlier}
         if row is None:  # not on the roster: add a row at the end (once; a rerun reuses it) and flag it
             resumed = wb is not rubric and report_path.exists()
             row = json.loads(report_path.read_text()).get("gradebook_row") if resumed else None

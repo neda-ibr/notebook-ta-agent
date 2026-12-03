@@ -266,3 +266,42 @@ def test_example_configs_write_no_default_numbers_into_summed_columns():
             summed |= {get_column_letter(i) for i in range(idx(a), idx(b or a) + 1)}
         numeric = {c for c, v in gb.get("defaults", {}).items() if isinstance(v, (int, float))}
         assert not numeric & summed, path.name
+
+
+def test_resume_regrades_only_criteria_without_a_score(tmp_path):
+    argv, out = setup(tmp_path)
+    run(argv, [layout(), PLAN, "no json", "no json", "no json"] + [VERDICT] * 5)  # Ann's F never parses
+    ws = openpyxl.load_workbook(out).active
+    assert ws["F3"].value is None and "NEEDS HUMAN REVIEW" in ws["I3"].value
+    fake = run(argv, ['{"score": 1.0, "deductions": ["-0.5: x"], "rationale": "ok"}'])
+    assert len(fake.calls) == 1 and "def clean_data():  # by ann" in fake.calls[0][1]
+    ws = openpyxl.load_workbook(out).active
+    assert ws["F3"].value == 1.0 and ws["G3"].value == 0.5
+    assert ws["I3"].value == "-0.5: x"
+    report = json.loads(out.with_name("graded-ann.json").read_text())
+    assert [v["score"] for v in report["criteria"].values()] == [1.0, 0.5]
+
+
+def test_server_outage_stops_the_run_and_resume_continues(tmp_path):
+    from llm import ServerUnavailable
+
+    argv, out = setup(tmp_path)
+    with pytest.raises(SystemExit, match="run the same command again"):
+        run(argv, [layout(), PLAN, VERDICT, VERDICT, ServerUnavailable("connection refused")])
+    ws = openpyxl.load_workbook(out).active
+    assert ws["F3"].value == 0.5 and ws["E3"].value.startswith("TA agent")
+    assert ws["E4"].value is None and ws["E5"].value is None  # not marked as graded
+    fake = run(argv, [VERDICT] * 4)
+    assert len(fake.calls) == 4
+    ws = openpyxl.load_workbook(out).active
+    assert [ws[f"F{r}"].value for r in (3, 4, 5)] == [0.5, 0.5, 0.5]
+
+
+def test_rejected_request_goes_to_review_without_retries(tmp_path):
+    from llm import RequestRejected
+
+    argv, out = setup(tmp_path)
+    fake = run(argv, [layout(), PLAN, RequestRejected("HTTP 400: prompt too long")] + [VERDICT] * 5)
+    assert len(fake.calls) == 2 + 6
+    ws = openpyxl.load_workbook(out).active
+    assert ws["F3"].value is None and "prompt too long" in ws["I3"].value

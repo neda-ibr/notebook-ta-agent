@@ -79,7 +79,7 @@ a notebook and an optional `.docx` report. Then:
 | `--sheet NAME` | pick the sheet when the workbook has several |
 | `--plan OUT.plan.json` | reuse or hand-edit a plan instead of making a new one |
 | `--criteria I,L --regrade` | regrade only some columns, keeping the rest |
-| `--regrade` | grade everyone again (by default a re-run resumes where it stopped) |
+| `--regrade` | grade everyone again (by default a re-run resumes where it stopped, and grades again any criterion marked `NEEDS HUMAN REVIEW`) |
 | `--dry-run DIR` | write the prompts to `DIR` without calling a model |
 | `--server URL --model NAME --workers N` | use an OpenAI-compatible server such as vLLM |
 
@@ -96,7 +96,11 @@ vllm serve Qwen/Qwen3.8-27B-FP8 --data-parallel-size 2 --max-model-len 32768 \
     --out runs/hw/graded.xlsx --server http://127.0.0.1:8000/v1 --model Qwen/Qwen3.8-27B-FP8 --workers 24
 ```
 
-With `--server`, requests run in parallel and the server batches them.
+With `--server`, requests run in parallel and the server batches them. If the server is busy or
+briefly unreachable, requests are retried with growing waits. If it stays down, the run stops
+with a message: everything graded so far is saved, and running the same command again continues
+from there. A request the server refuses, such as a prompt longer than `--max-model-len`, is not
+retried: that criterion is marked `NEEDS HUMAN REVIEW`.
 
 ### Comparing with human grades
 
